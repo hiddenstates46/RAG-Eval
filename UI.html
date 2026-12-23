@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG QA</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #68717a;
+      --paper: #f4f1ea;
+      --panel: #fffdf8;
+      --line: #d8d2c6;
+      --accent: #0b6b53;
+      --accent-dark: #07513f;
+      --danger: #a33a32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(23,33,43,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,33,43,.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 24px 24px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .shell { max-width: 980px; margin: 0 auto; padding: 32px 20px 48px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; }
+    .status { color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; margin-top: 20px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .panel h2 { margin: 0 0 14px; font-size: 17px; }
+    label { display: block; margin-bottom: 12px; color: var(--muted); font-family: Arial, sans-serif; font-size: 13px; }
+    input, textarea, button { width: 100%; border-radius: 6px; font: inherit; }
+    input, textarea { border: 1px solid var(--line); background: white; color: var(--ink); padding: 10px 11px; }
+    textarea { min-height: 150px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid rgba(11,107,83,.18); border-color: var(--accent); }
+    .check { display: flex; align-items: center; gap: 8px; }
+    .check input { width: auto; }
+    button { border: 0; background: var(--accent); color: white; cursor: pointer; padding: 11px 14px; font-family: Arial, sans-serif; font-weight: 700; }
+    button:hover { background: var(--accent-dark); }
+    button:disabled { cursor: wait; opacity: .65; }
+    .answer { min-height: 150px; white-space: pre-wrap; line-height: 1.55; }
+    .answer.empty { color: var(--muted); }
+    .meta { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-family: Arial, sans-serif; font-size: 13px; }
+    .error { color: var(--danger); }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } header { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>RAG QA</h1>
+      <span class="status" id="status">Checking API</span>
+    </header>
+    <div class="grid">
+      <aside class="panel">
+        <h2>Document</h2>
+        <label>Collection
+          <input id="collection" value="info">
+        </label>
+        <label>PDF file
+          <input id="file" type="file" accept="application/pdf">
+        </label>
+        <button id="index" type="button">Index PDF</button>
+      </aside>
+      <section>
+        <div class="panel">
+          <h2>Question</h2>
+          <label>
+            <textarea id="question" placeholder="Ask a question about the document"></textarea>
+          </label>
+          <label class="check">
+            <input id="hallucination" type="checkbox" checked>
+            Hallucination check
+          </label>
+          <button id="ask" type="button">Ask</button>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h2>Answer</h2>
+          <div id="answer" class="answer empty">Answers will appear here.</div>
+          <div class="meta" id="meta" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const statusEl = document.getElementById('status');
+    const answerEl = document.getElementById('answer');
+    const metaEl = document.getElementById('meta');
+
+    async function checkHealth() {
+      try {
+        const response = await fetch('/health');
+        statusEl.textContent = response.ok ? 'API connected' : 'API unavailable';
+      } catch (_) {
+        statusEl.textContent = 'API unavailable';
+      }
+    }
+
+    async function indexPdf() {
+      const file = document.getElementById('file').files[0];
+      const collection = document.getElementById('collection').value.trim() || 'info';
+      if (!file) {
+        answerEl.className = 'answer error';
+        answerEl.textContent = 'Select a PDF first.';
+        return;
+      }
+      const button = document.getElementById('index');
+      button.disabled = true;
+      const form = new FormData();
+      form.append('file', file);
+      form.append('collection', collection);
+      try {
+        const response = await fetch('/index', { method: 'POST', body: form });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Indexing failed');
+        answerEl.className = 'answer';
+        answerEl.textContent = data.message;
+      } catch (error) {
+        answerEl.className = 'answer error';
+        answerEl.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function askQuestion() {
+      const question = document.getElementById('question').value.trim();
+      if (!question) return;
+      const button = document.getElementById('ask');
+      button.disabled = true;
+      answerEl.className = 'answer';
+      answerEl.textContent = 'Thinking...';
+      metaEl.hidden = true;
+      const payload = {
+        question,
+        collection: document.getElementById('collection').value.trim() || 'info',
+        hallucination_check: document.getElementById('hallucination').checked
+      };
+      try {
+        const response = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(Array.isArray(data.detail) ? data.detail.map(item => item.msg).join('; ') : (data.detail || 'Request failed'));
+        answerEl.textContent = data.answer || '';
+        metaEl.hidden = false;
+        metaEl.textContent = [
+          data.confidence !== null && data.confidence !== undefined ? `Confidence: ${data.confidence}` : null,
+          data.verdict ? `Verdict: ${data.verdict}` : null
+        ].filter(Boolean).join('  |  ');
+      } catch (error) {
+        answerEl.className = 'answer error';
+        answerEl.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById('index').addEventListener('click', indexPdf);
+    document.getElementById('ask').addEventListener('click', askQuestion);
+    document.getElementById('question').addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') askQuestion();
+    });
+    checkHealth();
+  </script>
+</body>
+</html>

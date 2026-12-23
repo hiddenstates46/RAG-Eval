@@ -1,0 +1,1740 @@
+﻿question,sentence,context,model,human
+What is the reliability percentage of the assumption that emails with sender names 'mass' and 'bulk' are considered spam?,The reliability percentage of the assumption that emails with sender names 'mass' and 'bulk' are considered spam is 80%.,"reliability of the assumption that emails with sender names
+‘mass’ and ‘bulk’ are spam email is 80% meaning that if some
+email has sender name with ‘mass’ or ‘bulk’ then the email
+will be spam with probability 0.8. The probability of false
+alarm is 10% meaning that the agent will show the positive
+result as spam even if the email is not a spam with a
+probability 0.1. Also, we have a prior knowledge that only
+0.4% of the total emails received are spam.
+Solution: || also there can be a false alarm in 10% of the cases.
+So, p(y = 1) = 0.004 and p(y = 0) = 1 − p(y = 1) = 0.996
+ 
+p(x = 1 | y = 0 ) = 0 .1
+Combining these terms using the Bayes rule, we can compute
+the correct answer as follows:
+This means that if we combine our prior knowledge with the
+actual test results then there is only about a 3% chance of
+emails actually being spam if the sender name contains the
+terms ‘bulk’ or ‘mass’. This is significantly lower than the || Let x be the event of the flag being set as spam because the
+sender name has the words ‘mass’ or ‘bulk’ and y be the event
+of some mail really being spam.
+So, p(x = 1|y = 1) = 0.8, which is the probability of the flag
+being positive if the email is spam.
+Many times this probability is wrongly interpreted as the
+probability of an email being spam if the flag is positive. But
+that is not true, because we will then ignore the prior
+knowledge that only 0.4% of the emails are actually spam and || Illustration: Flagging an email as spam based on the
+sender name of the email
+Let’s take an example to identify the probability of an email to
+be really spam based on the name of the sender. We often
+receive email from mail id containing junk characters or words
+such as bulk, mass etc. which turn out to be a spam mail. So,
+we want our machine learning agent to flag the spam emails
+for us so that we can easily delete them.
+Let’s also assume that we have knowledge about the || 1. Purity
+2. Distance
+3. Accuracy
+4. all of the above
+7. Out of 200 emails, a classification model correctly predicted 150 spam
+emails and 30 ham emails. What is the accuracy of the model?
+1. 10%
+2. 90%
+3. 80%
+4. none of the above
+8. Out of 200 emails, a classification model correctly predicted 150 spam
+emails and 30 ham emails. What is the error rate of the model?
+1. 10%
+2. 90%
+3. 80%
+4. none of the above
+9. There is no one model that works best for every machine learning",NEUTRAL,1
+What does overfitting refer to in the context of model design?,Overfitting refers to a situation where the model has been designed in such a way that it emulates the training data too closely.,"1. using more training data
+2. reducing features by effective feature selection
+FIG. 3.5 Underfitting and Overfitting of models
+3.4.2 Overfitting
+Overfitting refers to a situation where the model has been
+designed in such a way that it emulates the training data too
+closely. In such a case, any specific deviation in the training
+data, like noise or outliers, gets embedded in the model. It
+adversely impacts the performance of the model on the test || how correctly it is able to predict the value or class for a set of data it has
+never seen.
+If the target function is kept too simple, it may not be able to capture the
+essential nuances and represent the underlying data well. This known as
+underfitting.
+Overfitting refers to a situation where the model has been designed in such a
+way that it emulates the training data too closely. In such a case, any specific
+nuance in the training data, like noise or outliers, gets embedded in the || data. Overfitting, in many cases, occur as a result of trying to
+fit an excessively complex model to closely match the training
+data. This is represented with a sample data set in figure 3.5 .
+The target function, in these cases, tries to make sure all
+training data points are correctly partitioned by the decision
+boundary. However, more often than not, this exact nature is
+not replicated in the unknown test data set. Hence, the target || the model. Ideally the difference in the data sets should not be
+significant and the model trained using different training data
+sets should not be too different. However, in case of
+overfitting, since the model closely matches the  training data,
+even a small difference in training data gets magnified in
+the model.
+FIG. 3.6 Bias-variance trade-off
+So, the problems in training a model can either happen
+because either (a) the model is too simple and hence fails to || Points to Ponder
+In the random forest classifier, if the number of trees is
+assumed to be excessively large, the model may get
+overfitted. In an extreme case of overfitting, the
+model may mimic the training data, and training error
+might be almost 0. However, when the model is run on an
+unseen sample, it may result in a very high validation
+error.
+7.5.3.2 Out-of-bag (OOB) error in random forest
+In random forests, we have seen, that each tree is constructed",ENTAILMENT,1
+What does overfitting refer to in the context of model design?,"In such a case, any specific deviation in the training data, like noise or outliers, gets embedded in the model, adversely impacting the performance of the model on the test data.","1. using more training data
+2. reducing features by effective feature selection
+FIG. 3.5 Underfitting and Overfitting of models
+3.4.2 Overfitting
+Overfitting refers to a situation where the model has been
+designed in such a way that it emulates the training data too
+closely. In such a case, any specific deviation in the training
+data, like noise or outliers, gets embedded in the model. It
+adversely impacts the performance of the model on the test || how correctly it is able to predict the value or class for a set of data it has
+never seen.
+If the target function is kept too simple, it may not be able to capture the
+essential nuances and represent the underlying data well. This known as
+underfitting.
+Overfitting refers to a situation where the model has been designed in such a
+way that it emulates the training data too closely. In such a case, any specific
+nuance in the training data, like noise or outliers, gets embedded in the || data. Overfitting, in many cases, occur as a result of trying to
+fit an excessively complex model to closely match the training
+data. This is represented with a sample data set in figure 3.5 .
+The target function, in these cases, tries to make sure all
+training data points are correctly partitioned by the decision
+boundary. However, more often than not, this exact nature is
+not replicated in the unknown test data set. Hence, the target || the model. Ideally the difference in the data sets should not be
+significant and the model trained using different training data
+sets should not be too different. However, in case of
+overfitting, since the model closely matches the  training data,
+even a small difference in training data gets magnified in
+the model.
+FIG. 3.6 Bias-variance trade-off
+So, the problems in training a model can either happen
+because either (a) the model is too simple and hence fails to || Points to Ponder
+In the random forest classifier, if the number of trees is
+assumed to be excessively large, the model may get
+overfitted. In an extreme case of overfitting, the
+model may mimic the training data, and training error
+might be almost 0. However, when the model is run on an
+unseen sample, it may result in a very high validation
+error.
+7.5.3.2 Out-of-bag (OOB) error in random forest
+In random forests, we have seen, that each tree is constructed",ENTAILMENT,1
+What does overfitting refer to in the context of model design?,Overfitting often occurs as a result of trying to fit an excessively complex model to closely match the training data.,"1. using more training data
+2. reducing features by effective feature selection
+FIG. 3.5 Underfitting and Overfitting of models
+3.4.2 Overfitting
+Overfitting refers to a situation where the model has been
+designed in such a way that it emulates the training data too
+closely. In such a case, any specific deviation in the training
+data, like noise or outliers, gets embedded in the model. It
+adversely impacts the performance of the model on the test || how correctly it is able to predict the value or class for a set of data it has
+never seen.
+If the target function is kept too simple, it may not be able to capture the
+essential nuances and represent the underlying data well. This known as
+underfitting.
+Overfitting refers to a situation where the model has been designed in such a
+way that it emulates the training data too closely. In such a case, any specific
+nuance in the training data, like noise or outliers, gets embedded in the || data. Overfitting, in many cases, occur as a result of trying to
+fit an excessively complex model to closely match the training
+data. This is represented with a sample data set in figure 3.5 .
+The target function, in these cases, tries to make sure all
+training data points are correctly partitioned by the decision
+boundary. However, more often than not, this exact nature is
+not replicated in the unknown test data set. Hence, the target || the model. Ideally the difference in the data sets should not be
+significant and the model trained using different training data
+sets should not be too different. However, in case of
+overfitting, since the model closely matches the  training data,
+even a small difference in training data gets magnified in
+the model.
+FIG. 3.6 Bias-variance trade-off
+So, the problems in training a model can either happen
+because either (a) the model is too simple and hence fails to || Points to Ponder
+In the random forest classifier, if the number of trees is
+assumed to be excessively large, the model may get
+overfitted. In an extreme case of overfitting, the
+model may mimic the training data, and training error
+might be almost 0. However, when the model is run on an
+unseen sample, it may result in a very high validation
+error.
+7.5.3.2 Out-of-bag (OOB) error in random forest
+In random forests, we have seen, that each tree is constructed",ENTAILMENT,1
+What is an example of an itemset mentioned in the text?,"An example of an itemset mentioned in the text is {Bread, Milk, Egg}.","be effectively used for the market basket analysis.
+9.5.1 Definition of common terms
+Let us understand few common terminologies used in
+association analysis.
+9.5.1.1 Itemset
+One or more items are grouped together and are surrounded by
+brackets to indicate that they form a set, or more specifically,
+an itemset that appears in the data with some regularity. For
+example, in Table 9.3, {Bread, Milk, Egg} can be grouped
+together to form an itemset as those are frequently bought || itemset. This is expressed as
+where |{}| denotes the number of elements in a set
+In Table 9.3, the itemset {Bread, Milk, Egg} occurs
+together three times and thus have a support count of 3.
+9.5.2 Association rule || those items. For example, if a seller is dealing with 100
+different items, then the learner need to evaluate 2
+ = 1 × e
+itemsets for arriving at the rule, which is computationally
+impossible. So, it is important to filter out the most important
+(and thus manageable in size) itemsets and use the resources
+on those to arrive at the reasonably efficient association rules.
+The first step for us is to decide the minimum support and
+minimum confidence of the association rules. From a set of || Without applying any filtering logic, the brute-force
+approach would involve calculating the support count for each
+itemset in Figure 9.16. Thus, by comparing each item in the
+generated itemset with the actual transactions mentioned in
+Table 9.3, we can determine the support count of the itemset.
+For example, if {Bread, Milk} is present in any transactions in
+Table 9.3, then its support count will be incremented by 1. As
+we can understand, this is a very computation heavy activity, || called an itemset. A null itemset is the one which does not
+contain any item. In the association analysis, an itemset is
+called k-itemset if it contains k number of items. Thus, the
+itemset {Bread, Milk, Egg} is a three-itemset.
+ 
+Table 9.3 Market Basket Transaction Data
+9.5.1.2 Support count
+Support count denotes the number of transactions in which a
+particular itemset is present. This is a very important property
+of an itemset as it denotes the frequency of occurrence for the",ENTAILMENT,1
+What does the Naïve Bayes classifier predict regarding match outcomes?,"The Naïve Bayes classifier predicts the probability of a team winning a particular match based on various conditions, such as Weather Conditions, past match performance, Humidity Condition, and whether they won the toss.","Some of the key strengths and weaknesses of Naïve Bayes
+classifiers are described in Table 6.1.
+ 
+Table 6.1 Strengths and Weaknesses of Bayes Classifiers
+Example. Let us assume that we want to predict the outcome of a football
+world cup match on the basis of the past performance data of the playing
+teams. We have training data available (refer Fig. 6.3) for actual match
+outcome, while four parameters are considered – Weather Condition (Rainy, || each new instance by combining the predictions of all alternative hypotheses,
+weighted by their posterior probabilities.
+Naïve Bayes classifier makes the naïve assumption that the attribute values
+are conditionally independent given the classification of the instance. This
+simplifying assumption considerably reduces the calculation overhead
+without losing the effectiveness of the outcome. With this assumption in
+effect, the Naïve Bayes classifier outputs the MAP classification. || Step 3: by normalizing the above two probabilities, we can ensure that the sum
+of these two probabilities is 1.
+Conclusion: This shows that there is 58% probability that the team will win if
+the above conditions become true for that particular day. Thus, Naïve Bayes
+classifier provides a simple yet powerful way to consider the influence of
+multiple attributes on the target outcome and refine the uncertainty of the
+event on the basis of the prior knowledge because it is able to simplify the || Naïve Bayes is a simple technique for building classifiers:
+models that assign class labels to problem instances. The basic
+idea of Bayes rule is that the outcome of a hypothesis can be
+predicted on the basis of some evidence (E) that can be
+observed.
+From Bayes rule, we observed that
+1. A prior probability of hypothesis h or P(h): This is the probability of an
+event or hypothesis before the evidence is observed.
+2. A posterior probability of h or P(h|D): This is the probability of an || Overcast, or Sunny), how many matches won were by this team out of the last
+three matches (one match, two matches, or three matches), Humidity
+Condition (High or Normal), and whether they won the toss (True or False).
+Using Naïve Bayesian, you need to classify the conditions when this team
+wins and then predict the probability of this team winning a particular match
+when Weather Conditions = Rainy, they won two of the last three matches,",ENTAILMENT,1
+What does the Naïve Bayes classifier predict regarding match outcomes?,"It outputs the MAP classification, indicating the likelihood of the team winning given the specified conditions.","Some of the key strengths and weaknesses of Naïve Bayes
+classifiers are described in Table 6.1.
+ 
+Table 6.1 Strengths and Weaknesses of Bayes Classifiers
+Example. Let us assume that we want to predict the outcome of a football
+world cup match on the basis of the past performance data of the playing
+teams. We have training data available (refer Fig. 6.3) for actual match
+outcome, while four parameters are considered – Weather Condition (Rainy, || each new instance by combining the predictions of all alternative hypotheses,
+weighted by their posterior probabilities.
+Naïve Bayes classifier makes the naïve assumption that the attribute values
+are conditionally independent given the classification of the instance. This
+simplifying assumption considerably reduces the calculation overhead
+without losing the effectiveness of the outcome. With this assumption in
+effect, the Naïve Bayes classifier outputs the MAP classification. || Step 3: by normalizing the above two probabilities, we can ensure that the sum
+of these two probabilities is 1.
+Conclusion: This shows that there is 58% probability that the team will win if
+the above conditions become true for that particular day. Thus, Naïve Bayes
+classifier provides a simple yet powerful way to consider the influence of
+multiple attributes on the target outcome and refine the uncertainty of the
+event on the basis of the prior knowledge because it is able to simplify the || Naïve Bayes is a simple technique for building classifiers:
+models that assign class labels to problem instances. The basic
+idea of Bayes rule is that the outcome of a hypothesis can be
+predicted on the basis of some evidence (E) that can be
+observed.
+From Bayes rule, we observed that
+1. A prior probability of hypothesis h or P(h): This is the probability of an
+event or hypothesis before the evidence is observed.
+2. A posterior probability of h or P(h|D): This is the probability of an || Overcast, or Sunny), how many matches won were by this team out of the last
+three matches (one match, two matches, or three matches), Humidity
+Condition (High or Normal), and whether they won the toss (True or False).
+Using Naïve Bayesian, you need to classify the conditions when this team
+wins and then predict the probability of this team winning a particular match
+when Weather Conditions = Rainy, they won two of the last three matches,",NEUTRAL,1
+What does the Naïve Bayes classifier predict regarding match outcomes?,"For example, it can show that there is a 58% probability that the team will win if certain conditions are met.","Some of the key strengths and weaknesses of Naïve Bayes
+classifiers are described in Table 6.1.
+ 
+Table 6.1 Strengths and Weaknesses of Bayes Classifiers
+Example. Let us assume that we want to predict the outcome of a football
+world cup match on the basis of the past performance data of the playing
+teams. We have training data available (refer Fig. 6.3) for actual match
+outcome, while four parameters are considered – Weather Condition (Rainy, || each new instance by combining the predictions of all alternative hypotheses,
+weighted by their posterior probabilities.
+Naïve Bayes classifier makes the naïve assumption that the attribute values
+are conditionally independent given the classification of the instance. This
+simplifying assumption considerably reduces the calculation overhead
+without losing the effectiveness of the outcome. With this assumption in
+effect, the Naïve Bayes classifier outputs the MAP classification. || Step 3: by normalizing the above two probabilities, we can ensure that the sum
+of these two probabilities is 1.
+Conclusion: This shows that there is 58% probability that the team will win if
+the above conditions become true for that particular day. Thus, Naïve Bayes
+classifier provides a simple yet powerful way to consider the influence of
+multiple attributes on the target outcome and refine the uncertainty of the
+event on the basis of the prior knowledge because it is able to simplify the || Naïve Bayes is a simple technique for building classifiers:
+models that assign class labels to problem instances. The basic
+idea of Bayes rule is that the outcome of a hypothesis can be
+predicted on the basis of some evidence (E) that can be
+observed.
+From Bayes rule, we observed that
+1. A prior probability of hypothesis h or P(h): This is the probability of an
+event or hypothesis before the evidence is observed.
+2. A posterior probability of h or P(h|D): This is the probability of an || Overcast, or Sunny), how many matches won were by this team out of the last
+three matches (one match, two matches, or three matches), Humidity
+Condition (High or Normal), and whether they won the toss (True or False).
+Using Naïve Bayesian, you need to classify the conditions when this team
+wins and then predict the probability of this team winning a particular match
+when Weather Conditions = Rainy, they won two of the last three matches,",ENTAILMENT,0
+What is an effective visualization method for numeric data?,Box plots and histograms are effective visualization methods for numeric data.,"separately.
+2.4.1 Exploring numerical data
+There are two most effective mathematical plots to explore
+numerical data – box plot and histogram. We will explore all
+these plots one by one, starting with the most critical one,
+which is the box plot. || visualization medium for numeric data.
+2.4.2 Plotting and exploring numerical data
+2.4.2.1 Box plots
+Now that we have a fairly clear understanding of the data set
+attributes in terms of spread and central tendency, let’s try to
+make an attempt to visualize the whole thing as a box-plot. A
+box plot is an extremely effective mechanism to get a one-shot
+view and understand the nature of the data. But before we get
+to review the box plot for different attributes of Auto MPG || Difference between Q1 and minimum data value (i.e. 70) is
+also same as maximum data value (i.e. 82) and Q3 (both are
+3). So both lower and upper whiskers are expected to be of the
+same size which is 33% [3 / (1.5 × 6)] of the permissible
+length.
+2.4.2.2 Histogram
+Histogram is another plot which helps in effective
+visualization of numeric attributes. It helps in understanding
+the distribution of a numeric data into series of intervals, also || and maximum
+Exploration of numerical data can be best done using box plots and
+histograms.
+Options for exploration of categorical data are very limited.
+For exploring relations between variables, scatter-plots and two-way cross-
+tabulations can be effectively used.
+Success of machine learning depends largely on the quality of data. Two
+common types of data issue are:
+Data with a missing value
+Data values which are surprisingly different termed as outliers || 3. Histogram
+4. None of the above
+9. Two common types of data issue are
+1. Outlier
+2. Missing value
+3. Boundary value
+4. None of the above
+10. Exploration of numerical data can be best done using
+1. Boxplots
+2. Histograms
+3. Scatter plot
+4. None of the above
+11. Data can broadly divided into following two types
+1. Qualitative
+2. Speculative
+3. Quantitative
+4. None of the above
+12. Ordinal data can be naturally ____.
+1. Measured
+2. Ordered
+3. Divided
+4. None of the above",ENTAILMENT,1
+What does the letter P signify in the context of the game described?,"In the context of the game described, P signifies the performance measure indicated by the percentage of games won by the player.","considered to learn if it is able to gather experience by doing a
+certain task and improve its performance in doing the similar
+tasks in the future. When we talk about past experience, it
+means past data related to the task. This data is an input to the
+machine from some source.
+In the context of the learning to play checkers, E represents
+the experience of playing the game, T represents the task of
+playing checkers and P is the performance measure indicated || by the percentage of games won by the player. The same
+mapping can be applied for any other machine learning
+problem, for example, image classification problem. In context
+of image classification, E represents the past data with images
+having labels or assigned classes (for example whether the
+image is of a class cat or a class dog or a class elephant etc.), T
+is the task of assigning class to new, unlabelled images and P
+is the performance measure indicated by the percentage of || terms of the probability that Y = 1, which is referred to as P.
+The probability that Y is 0 is 1 − P. || Experience (E): A corpus of commonly used English words and phrases.
+Performance (P): The number of correct words prompted considered as a
+percentage (which in machine learning paradigm is known as learning
+accuracy).
+Assumptions - Create a list of assumptions about the
+problem.
+Similar problems
+What other problems have you seen or can you think of that
+are similar to the problem that you are trying to solve?
+Step 2: Why does the problem need to be solved?
+Motivation || here, the probability of success is p and probability of
+failure is 1 – p. This is obviously just a special case of a
+Binomial distribution with n = 1 as we will discuss below.
+5.5.2 Binomial distribution
+If n independent Bernoulli trials are performed and X
+represents the number of success in those n trials, then X is
+called a binomial random variable. That’s the reason a
+Bernoulli random variable is a special case of binomial
+random variable with parameters (1, p).",ENTAILMENT,1
+What methods can be used to evaluate the effectiveness of model training in supervised learning or grouping in unsupervised learning?,This information is not present in the document.,"number of bootstrap samples
+A.4.4 Training the Model
+Once the model preparatory steps such as data holdout, etc. are
+completed, the actual training starts using the following code
+or similar codes.
+> model <- train(class ~ ., method =
+“rpart”, data = train_ds) # Code for the
+decision tree model
+A.4.5 Evaluating Model Performance
+There are different ways to evaluate the different models in
+supervised and unsupervised learning. Some of them, as we || Train the model based on the training data for supervised learning
+problem and apply to unknown data. Directly apply the chosen
+unsupervised model on the input data for unsupervised learning
+problem.
+After the model is selected, trained (for supervised
+learning), and applied on input data, the performance of the
+model is evaluated. Based on options available, specific
+actions can be taken to improve the performance of the model,
+if possible. || movie.
+We will discuss two methods in this chapter for explaining
+the principle underlying unsupervised learning – Clustering
+and Association Analysis. Clustering is a broad class of
+methods used for discovering unknown subgroups in data,
+which is the most important concept in unsupervised learning.
+Another technique is Association Analysis which identifies a
+low-dimensional representation of the observations that can
+explain the variance and identify the association rule for the
+explanation. || In unsupervised learning, there is no training data set or
+labelled data. Grouping of similar data instances are done and
+similarity of data instances are evaluated based on the value of
+different variables. Certain variables do not contribute any
+useful information for deciding the similarity of dissimilarity
+of data instances. Hence, those variables make no significant
+information contribution in the grouping process. These
+variables are marked as irrelevant variables in the context of || crucial for the success of any machine learning project.
+For example, the first dilemma comes about which model to
+select. Again, in case of supervised learning, how can we deal
+with the unavailability of sufficient training data. In the same
+way, once the model is trained in case of supervised learning
+or the grouping is done in case of clustering, how we can
+understand whether the model training (for supervised) or
+grouping done (for unsupervised) is good or bad. All these and",CONTRADICTION,1
+What is the purpose of the regression model mentioned in the text?,"The purpose of the regression model mentioned in the text is to predict the value of a dependent variable (Y) based on one or more independent variables (X), which are called predictors.","outcomes (probability that Y = 1) of a single trial are modelled
+as a logistic function of the predictor variables. In the logistic
+regression model, there is no R to gauge the fit of the overall
+model; however, a chi-square test is used to gauge how well
+the logistic regression model fits the data. The goal of logistic
+regression is to predict the likelihood that Y is equal to 1
+(probability that Y = 1 rather than 0) given certain values of X. || observed values increases. Therefore, balancing out bias and
+accuracy is essential in a regression model.
+In the linear regression model, it is assumed that the number
+of observations (n) is greater than the number of parameters
+(k) to be estimated, i.e. n > k, and in that case, the least squares
+estimates tend to have low variance and hence will perform
+well on test observations.
+However, if observations (n) is not much larger than || problems related to prediction of numerical value can be
+solved using the regression model. In the context of
+regression, dependent variable (Y) is the one whose value is to
+be predicted, e.g. the price quote of the real estate in the
+context of Karen’s problem. This variable is presumed to be
+functionally related to one (say, X) or more independent
+variables called predictors. In the context of Karen’s problem,
+Frank used area of the property, location, floor, etc. as || output.
+Dependent Variable (Y) is the value to be predicted. This variable is
+presumed to be functionally related to the independent variable (X). In other
+words, dependent variable(s) depends on independent variable(s).
+Independent Variable (X) is called as predictor. The independent variable (X)
+is used in a regression model to estimate the value of the dependent variable
+(Y).
+Regression is essentially finding a relationship (or) association between the || model might have different forms. It might be a mathematical
+equation, it might be a graph or tree structure, it might be a
+computational block, etc. The decision regarding which model
+is to be selected for a specific data set is taken by the learning
+task, based on the problem to be solved and the type of data.
+For example, when the problem is related to prediction and the
+target field is numeric and continuous, the regression model is
+assigned. The process of assigning a model, and fitting a",ENTAILMENT,1
+What type of model did Frank use to address Karen's issue with predicting real estate prices?,Frank used a regression model to address Karen's issue with predicting real estate prices.,"has certain standard inputs such as area (sq. m.) of the
+property, location, floor, number of years since purchase,
+amenities available, etc. Wow, that sounds to be like Karen
+herself doing the job! Curious to know what model Frank has
+used? Yes, you guessed it right. He used a regression model to
+solve Karen’s real estate price prediction problem.
+So, we just discussed about one problem which can be
+solved using regression. In the same way, a bunch of other || problems related to prediction of numerical value can be
+solved using the regression model. In the context of
+regression, dependent variable (Y) is the one whose value is to
+be predicted, e.g. the price quote of the real estate in the
+context of Karen’s problem. This variable is presumed to be
+functionally related to one (say, X) or more independent
+variables called predictors. In the context of Karen’s problem,
+Frank used area of the property, location, floor, etc. as || correct price quote for the properties all alone. She hired an
+assistant for managing customer interactions. But the assistant,
+being new in the real estate business, is struggling with price
+quotations. How can Karen solve this problem?
+Fortunately, Karen has a friend, Frank, who is a data
+scientist with in-depth knowledge in machine learning models.
+Frank comes up with a solution to Karen’s problem. He builds
+a model which can predict the correct value of a real estate if it || FIG. 8.14 Minimum point of curve
+8.3.2 Multiple Linear Regression
+In a multiple regression model, two or more independent
+variables, i.e. predictors are involved in the model. If we think
+in the context of Karen’s problem, in the last section, we came
+up with a simple linear regression by considering Price of a
+Property as the dependent variable and the Area of the
+Property (in sq. m.) as the predictor variable. However,
+location, floor, number of years since purchase, amenities || FIG. 8.1 Simple linear regression
+In the context of Karen’s problem, if we take Price of a
+Property as the dependent variable and the Area of the
+Property (in sq. m.) as the predictor variable, we can build a
+model using simple linear regression.
+ 
+Price
+ = f(Area
+)
+ 
+Assuming a linear association, we can reformulate the
+model as
+ 
+Price
+ = a + b. Area
+Property
+Property
+Property
+Property",ENTAILMENT,1
+What is the purpose of using hierarchical clustering methods?,The purpose of using hierarchical clustering methods is to group the data into a hierarchy or tree-like structure.,"The hierarchical clustering methods are used to group the data into hierarchy
+or tree-like structure.
+There are two main hierarchical clustering methods: agglomerative
+clustering and divisive clustering. Agglomerative clustering is a bottom-up
+technique which starts with individual objects as clusters and then iteratively
+merges them to form larger clusters. On the other hand, the divisive method
+starts with one cluster with all given objects and then splits it iteratively to || partitioning the data into different clusters. But there are
+situations when the data needs to be partitioned into groups at
+different levels such as in a hierarchy. The hierarchical
+clustering methods are used to group the data into hierarchy or
+tree-like structure. For example, in a machine learning
+problem of organizing employees of a university in different
+departments, first the employees are grouped under the
+different departments in the university, and then within each || department, the employees can be grouped according to their
+roles such as professors, assistant professors, supervisors, lab
+assistants, etc. This creates a hierarchical structure of the
+employee data and eases visualization and analysis. Similarly,
+there may be a data set which has an underlying hierarchy
+structure that we want to discover and we can use the
+hierarchical clustering methods to achieve that.
+There are two main hierarchical clustering methods: || and then splits it iteratively to form smaller clusters. See
+Figure 9.12.
+The agglomerative hierarchical clustering method uses the
+bottom-up strategy. It starts with each object forming its own
+cluster and then iteratively merges the clusters according to
+their similarity to form larger clusters. It terminates either
+when a certain clustering condition imposed by the user is
+achieved or all the clusters merge into a single cluster.
+The divisive hierarchical clustering method uses a top-down || the case of agglomerative clustering) or split iteratively (in the
+case of divisive clustering) to arrive at the optimal clustering
+solution. Figure 9.13 shows a dendro-gram with four levels
+and how the objects are merged or split at each level to arrive
+at the hierarchical clustering.",ENTAILMENT,0
+What is the purpose of using hierarchical clustering methods?,"This allows for partitioning the data into different clusters at different levels, which can ease visualization and analysis, especially in situations where there is an underlying hierarchy structure to discover.","The hierarchical clustering methods are used to group the data into hierarchy
+or tree-like structure.
+There are two main hierarchical clustering methods: agglomerative
+clustering and divisive clustering. Agglomerative clustering is a bottom-up
+technique which starts with individual objects as clusters and then iteratively
+merges them to form larger clusters. On the other hand, the divisive method
+starts with one cluster with all given objects and then splits it iteratively to || partitioning the data into different clusters. But there are
+situations when the data needs to be partitioned into groups at
+different levels such as in a hierarchy. The hierarchical
+clustering methods are used to group the data into hierarchy or
+tree-like structure. For example, in a machine learning
+problem of organizing employees of a university in different
+departments, first the employees are grouped under the
+different departments in the university, and then within each || department, the employees can be grouped according to their
+roles such as professors, assistant professors, supervisors, lab
+assistants, etc. This creates a hierarchical structure of the
+employee data and eases visualization and analysis. Similarly,
+there may be a data set which has an underlying hierarchy
+structure that we want to discover and we can use the
+hierarchical clustering methods to achieve that.
+There are two main hierarchical clustering methods: || and then splits it iteratively to form smaller clusters. See
+Figure 9.12.
+The agglomerative hierarchical clustering method uses the
+bottom-up strategy. It starts with each object forming its own
+cluster and then iteratively merges the clusters according to
+their similarity to form larger clusters. It terminates either
+when a certain clustering condition imposed by the user is
+achieved or all the clusters merge into a single cluster.
+The divisive hierarchical clustering method uses a top-down || the case of agglomerative clustering) or split iteratively (in the
+case of divisive clustering) to arrive at the optimal clustering
+solution. Figure 9.13 shows a dendro-gram with four levels
+and how the objects are merged or split at each level to arrive
+at the hierarchical clustering.",CONTRADICTION,0
+What is the data type of the attribute car.name?,"The data type of the attribute car.name is categorical, or more specifically nominal.","quantitative as we are trying to show data exploration and
+related nuances in this section.
+Hence, these attributes are continuous in nature. The only
+remaining attribute ‘car name’ is of type categorical, or more
+specifically nominal. This data set is regarding prediction of
+fuel consumption in miles per gallon, i.e. the numeric attribute
+‘mpg’ is the target attribute.
+With this understanding of the data set attributes, we can
+start exploring the numeric and categorical attributes
+separately. || FIG. 2.12 Histogram Auto MPG attributes
+2.4.3 Exploring categorical data
+We have seen there are multiple ways to explore numeric data.
+However, there are not many options for exploring categorical
+data. In the Auto MPG data set, attribute ‘car.name’ is
+categorical in nature. Also, as we discussed earlier, we may
+consider ‘cylinders’ as a categorical variable instead of a
+numeric variable.
+The first summary which we may be interested in noting is || 1. mean – mean of the specific attribute
+2. std – Standard deviation of the specific attribute
+3. min – minimum value of the attribute
+4. 25% – First quartile (for details, refer to Chapter 2)
+5. 50% – Median of the attribute
+6. 75% – Third quartile (for details, refer to Chapter 2)
+7. max – maximum value of the attribute
+These gives a pretty good understanding of the data set
+attributes. Now, note that one attribute – car.name, has a data
+type object whereas the remaining attributes have either || showing these values and showing something else. Why is that
+so and what are the values that it is showing? Let us try to
+understand the reason for this difference.
+The attribute car.name is a nominal, i.e. categorical
+attribute. As we have already seen in Chapter 2, mathematical
+or statistical operations are not possible for a nominal variable.
+Hence, only the unique values for the attribute along with the
+number of occurrences or frequency are given. We can obtain || Looking closely at the output of the summary command,
+there are six measures listed for the attributes (well, most of
+them). These are
+1. Min. – minimum value of the attribute
+2. 1st Qu. – first quartile (for details, refer to Chapter 2)
+3. Median
+4. Mean
+5. 3rd Qu. – third quartile (for details, refer to Chapter 2)
+6. Max. – maximum value of the attribute
+These measures give quite good understanding of the data
+set attributes. Now, note that the attribute car.name is not",ENTAILMENT,0
+What is the dimensionality of a hyperplane in a three-dimensional feature space?,The dimensionality of a hyperplane in a three-dimensional feature space is two-dimensional.,"line. In the same way, for a three-dimensional feature space
+(data set having three features and a class variable),
+hyperplane is a two-dimensional subspace or a simple plane.
+However, quite understandably, it is difficult to visualize a
+feature space greater than three dimensions, much like for a
+subspace or hyperplane having more than three dimensions.
+Mathematically, in a two-dimensional space, hyperplane can
+be defined by the equation:
+c + c X + c X = 0, which is nothing but an equation of a || Support Vectors: Support vectors are the data points
+(representing classes), the critical component in a data set,
+which are near the identified set of lines (hyperplane). If
+support vectors are removed, they will alter the position of the
+dividing hyperplane.
+Hyperplane and Margin: For an N-dimensional feature
+space, hyperplane is a flat subspace of dimension (N−1) that
+separates and classifies a set of data. For example, if we
+consider a two-dimensional feature space (which is nothing || but a data set having two features and a class variable), a
+hyperplane will be a one-dimensional subspace or a straight || straight line.
+Extending this concept to an N-dimensional space,
+hyperplane can be defined by the equation:
+c + c X + c X + … + c X = 0 which, in short, can be
+represented as follows:
+Spontaneously, the further (or more distance) from the
+hyperplane the data points lie, the more confident we can be
+about correct categorization. So, when a new testing data
+point/data set is added, the side of the hyperplane it lands on
+will decide the class that we assign to it. The distance between || instances) are then mapped into that same space and predicted
+to belong to a class on the basis of which side of the gap the
+new instance will fall on. In summary, in the overall training
+process, the SVM algorithm analyses input data and identifies
+a surface in the multi-dimensional feature space called the
+hyperplane. There may be many possible hyperplanes, and one
+of the challenges with the SVM model is to find the optimal
+hyperplane.",ENTAILMENT,1
+What is certain about the individual planning to launch an attack on the main candidate?,This information is not present in the document.,"1. Data Input
+2. Abstraction
+3. Generalization
+Though in Chapter 1 we have understood these aspects in
+details, let’s quickly refresh our memory with an example. It’s
+a fictitious situation. The detective department of New City
+Police has got a tip that in a campaign gathering for the
+upcoming election, a criminal is going to launch an attack on
+the main candidate. However, it is not known who the person
+is and quite obviously the person might use some disguise. || succeeded in foiling the bid to attack the electoral candidate.
+However, this was a wake-up call for them and they want to
+take a proactive action to eliminate all criminal activities in the
+region. They want to find the pattern of criminal activities in
+the recent past, i.e. they want to see whether the number of
+criminal incidents per month has any relation with an average
+income of the local population, weapon sales, the inflow of
+immigrants, and other such factors. Therefore, an association || strategy is termed as a bi-directional selection.
+Each candidate subset is then evaluated and compared with
+the previous best performing subset based on certain
+evaluation criterion. If the new subset performs better, it
+replaces the previous one.
+This cycle of subset generation and evaluation continues till
+a pre-defined stopping criterion is fulfilled. Some commonly
+used stopping criteria are
+1. the search completes
+2. some given bound (e.g. a specified number of iterations) is reached || people and actually do more harm than good. In certain
+countries, such events may result in legal actions to be taken
+by the people affected.
+Even if there is no breach of privacy, there may be situations
+where actions were taken based on machine learning may
+create an adverse reaction. Let’s take the example of
+knowledge discovery exercise done before starting an election
+campaign. If a specific area reveals an ethnic majority or || the continuous data on the basis of some data range. This is
+also called binning as the individual categories are termed as
+bins. For example, let us assume we want to market a certain
+credit card to all the customers who are visiting a particular
+bank. We have to classify the persons who are visiting a bank
+as either interested candidate for taking a new card or non-
+interested candidate for a new card, and on the basis of this
+classification, the representative will approach the customer",CONTRADICTION,1
+What is the name of the algorithm mentioned that is used for frequent mining of items?,The name of the algorithm mentioned that is used for frequent mining of items is the Apriori algorithm.,"various types of transactions (for example, collections of
+products bought by customers, or details of websites visited by
+customers frequently). Apriori algorithm uses a ‘bottom-up’
+method, where repeated subsets are extended one item at a
+time (a step is known as candidate generation, and groups of
+candidates are tested against the data). The Apriori Algorithm
+is a powerful algorithm for frequent mining of itemsets for
+boolean association rules. Refer chapter 9 titled ‘unsupervised || Apriori is designed to function on a large database containing various types
+of transactions (for example, collections of products bought by customers, or
+details of websites visited by customers frequently).
+ECLAT stands for “Equivalence Class Clustering and bottom-up Lattice
+Traversal.” Eclat algorithm is another set of frequent itemset generation
+similar to Apriori algorithm. Three traversal approaches such as “Top-
+down,” “Bottom-up” and Hybrid approaches are supported. || learning’ to understand more on this algorithm.
+11.5.2 Eclat algorithm
+ECLAT stands for ‘Equivalence Class Clustering and bottom-
+up Lattice Traversal’. Eclat algorithm is another set of
+frequent itemset generation similar to Apriori algorithm. Three || of itemsets to search for the association rule is known as
+Apriori. It has proven to be successful in simplifying the
+association rule learning to a great extent. The principle got its
+name from the fact that the algorithm utilizes a simple prior
+belief (i.e. a priori) about the properties of frequent itemsets:
+If an itemset is frequent, then all of its subsets must also be
+frequent.
+This principle significantly restricts the number of itemsets || by evaluating the support for {X, Y, Z}, this step need not
+occur at all. The Apriori principle states that {X, Y, Z} cannot
+be frequent, because the subset {X, Z} is not. Therefore, in
+iteration 3, the algorithm may stop as no new itemset can be
+generated.
+Once we identify the qualifying itemsets for analysis, the
+second phase of the Apriori algorithm begins. For the given set
+of frequent itemsets, association rules are generated from all
+possible subsets. For example, {X, Y} would result in",ENTAILMENT,1
+What are two examples of applications that involve predicting the value of unknown objects?,Predicting whether a tumour is malignant or benign.,"framework for making decisions.
+Before starting to solve any problem using machine learning, it should be
+decided whether the problem is a right problem to be solved using machine
+learning.
+Machine learning can be classified into three broad categories:
+Supervised learning: Also called predictive learning. The objective of
+this learning is to predict class/value of unknown objects based on
+prior information of similar objects. Examples: predicting whether a || tumour is malignant or benign, price prediction in domains such as
+real estate, stocks, etc.
+Unsupervised learning: Also called descriptive learning, helps in
+finding groups or patterns in unknown objects by grouping similar
+objects together. Examples: customer segmentation, recommender
+systems, etc.
+Reinforcement learning: A machine learns to act on its own to achieve
+the given goals. Examples: self-driving cars, intelligent robots, etc. || field of bioinformatics – more specifically, in detecting cancer
+and other genetic disorders. It can also be used in detecting the
+image of a face by binary classification of images into face
+and non-face components. More such applications can be
+described.
+7.6 SUMMARY
+1. The objective of classification is to predict the class of unknown objects
+on the basis of prior class-related information of similar objects. This
+learning could be used when how to classify a given data is known or, || launched in Japan in January 2018.
+1.5 TYPES OF MACHINE LEARNING
+As highlighted in Figure 1.3, Machine learning can be
+classified into three broad categories:
+1. Supervised learning – Also called predictive learning. A machine
+predicts the class of unknown objects based on prior class-related
+information of similar objects.
+2. Unsupervised learning – Also called descriptive learning. A machine
+finds patterns in unknown objects by grouping similar objects together. || Predictive models, in turn, may need to predict the value of
+a category or class to which a data instance belongs to. Below
+are some examples:
+1. Predicting win/loss in a cricket match
+2. Predicting whether a transaction is fraud
+3. Predicting whether a customer may move to another product
+The models which are used for prediction of target features
+of categorical value are known as classification models. The
+target feature is known as a class and the categories to which",ENTAILMENT,1
+What are two examples of applications that involve predicting the value of unknown objects?,Price prediction in domains such as real estate and stocks.,"framework for making decisions.
+Before starting to solve any problem using machine learning, it should be
+decided whether the problem is a right problem to be solved using machine
+learning.
+Machine learning can be classified into three broad categories:
+Supervised learning: Also called predictive learning. The objective of
+this learning is to predict class/value of unknown objects based on
+prior information of similar objects. Examples: predicting whether a || tumour is malignant or benign, price prediction in domains such as
+real estate, stocks, etc.
+Unsupervised learning: Also called descriptive learning, helps in
+finding groups or patterns in unknown objects by grouping similar
+objects together. Examples: customer segmentation, recommender
+systems, etc.
+Reinforcement learning: A machine learns to act on its own to achieve
+the given goals. Examples: self-driving cars, intelligent robots, etc. || field of bioinformatics – more specifically, in detecting cancer
+and other genetic disorders. It can also be used in detecting the
+image of a face by binary classification of images into face
+and non-face components. More such applications can be
+described.
+7.6 SUMMARY
+1. The objective of classification is to predict the class of unknown objects
+on the basis of prior class-related information of similar objects. This
+learning could be used when how to classify a given data is known or, || launched in Japan in January 2018.
+1.5 TYPES OF MACHINE LEARNING
+As highlighted in Figure 1.3, Machine learning can be
+classified into three broad categories:
+1. Supervised learning – Also called predictive learning. A machine
+predicts the class of unknown objects based on prior class-related
+information of similar objects.
+2. Unsupervised learning – Also called descriptive learning. A machine
+finds patterns in unknown objects by grouping similar objects together. || Predictive models, in turn, may need to predict the value of
+a category or class to which a data instance belongs to. Below
+are some examples:
+1. Predicting win/loss in a cricket match
+2. Predicting whether a transaction is fraud
+3. Predicting whether a customer may move to another product
+The models which are used for prediction of target features
+of categorical value are known as classification models. The
+target feature is known as a class and the categories to which",ENTAILMENT,1
+What are the values for correct predictions and incorrect predictions recorded in the data?,For predicting malignancy of tumour:,"is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",ENTAILMENT,1
+What are the values for correct predictions and incorrect predictions recorded in the data?,"- Correct predictions: 15 malignant, 75 benign","is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",CONTRADICTION,1
+What are the values for correct predictions and incorrect predictions recorded in the data?,"- Incorrect predictions: 3 malignant, 7 benign","is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",NEUTRAL,1
+What are the values for correct predictions and incorrect predictions recorded in the data?,For predicting win-loss of teams in World Cup Football:,"is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",ENTAILMENT,0
+What are the values for correct predictions and incorrect predictions recorded in the data?,"- Correct predictions: 73 wins, 13 losses","is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",ENTAILMENT,0
+What are the values for correct predictions and incorrect predictions recorded in the data?,"- Incorrect predictions: 9 wins, 5 losses","is it different from predictive modelling for categorical values?
+9. While predicting malignancy of tumour of a set of patients using a
+classification model, following are the data recorded:
+1. Correct predictions – 15 malignant, 75 benign
+2. Incorrect predictions – 3 malignant, 7 benign
+Calculate the error rate, Kappa value, sensitivity, precision, and
+F-measure of the model.
+10. 1. Write short notes on any two:
+1. Holdout method
+2. 10-fold cross-validation
+3. Parameter tuning || 4. Write the difference between:
+1. Cross-validation vs. Bootstrapping
+2. Lazy vs. eager learning
+5. Write short notes on:
+1. Silhouette width
+2. Logistic regression
+6. While predicting win-loss of teams in World Cup Football using a
+classification model, following are the data recorded:
+1. Correct predictions – 73 wins, 13 losses
+2. Incorrect predictions – 9 wins, 5 losses
+Calculate the accuracy, sensitivity, precision and F-measure of the
+model. || A matrix containing correct and incorrect predictions in the
+form of TPs, FPs, FNs and TNs is known as confusion
+matrix. The win/loss prediction of cricket match has two
+classes of interest – win and loss. For that reason it will
+generate a 2 × 2 confusion matrix. For a classification problem
+involving three classes, the confusion matrix would be 3 × 3,
+etc.
+Let’s assume the confusion matrix of the win/loss prediction
+of cricket match problem to be as below: || win/loss in a cricket match, the classifier will assign a class
+value win/loss to target feature based on the values of other
+features like whether the team won the toss, number of
+spinners in the team, number of wins the team had in the
+tournament, etc. To evaluate the performance of the model, the
+number of correct classifications or predictions made by the
+model has to be recorded. A classification is said to be correct
+if, say for example in the given problem, it has been predicted || the accuracy value. For example, 99% accuracy in case of a
+sports win predictor model may be reasonably good but the
+same number may not be acceptable as a good threshold when
+the learning problem deals with predicting a critical illness. In
+this case, even the 1% incorrect prediction may lead to loss of
+many lives. So the model performance needs to be evaluated
+in light of the learning problem in question. Also, in certain
+cases, erring on the side of caution may be preferred at the cost",CONTRADICTION,0
+What numerical values are assigned to 'benign' and 'malignant' in the given context?,'benign' is assigned the numerical value 0 and 'malignant' is assigned the numerical value 1.,"problem, replace ‘benign’ as 0 and ‘malignant’ as 1. This way, the
+models can be used interchangeably, though it may not work always.
+There are multiple factors to be considered while selecting a model. For
+example, while selecting the model for prediction, the training data size
+is an important factor to be considered. If the training data set is small,
+low variance models like Naïve Bayes are supposed to perform better
+because model overfitting needs to be avoided in this situation. || malignant or benign, whether the next day will be snowy or
+rainy, etc. It may be related to prediction – but of some
+numerical value like what the price of a house should be in the
+next quarter, what is the expected growth of a certain IT stock
+in the next 7 days, etc. Certain problems are related to
+grouping of data like finding customer segments that are using
+a certain product, movie genres which have got more box
+office success in the last one year, etc. So, it is very difficult to || e.g. 0%–5% as ‘low’, 5%–10% as ‘moderate’, 10%–20% as ‘high’ and
+> 20% as ‘booming’. In a similar way, a categorical value can be
+converted to numerical value, e.g. in the tumor malignancy detection || the cases.
+Solution: Let us denote Malignant Tumour = MT, Positive
+Lab Test = PT, Negative Lab Test = NT
+h = the particular tumour is of malignant type = MT in our
+example
+h = the particular tumour is not malignant type = !MT in
+our example
+ 
+P(MT) = 0.005    P(!MT) = 0.995
+P(PT|MT) = 0.98   P(PT|!MT) = 0.02
+P(NT|!MT) = 0.97   P(NT|MT) = 0.03
+ 
+1
+2 || category such as ‘red’ or ‘blue’ or ‘malignant tumour’ or
+‘benign tumour’, etc.
+Whereas when we are trying to predict a numerical variable
+such as ‘price’, ‘weight’, etc. the problem falls under the
+category of regression.
+Note that:
+Supervised machine learning is as good as the data used to
+train it. If the training data is poor in quality, the prediction
+will also be far from being precise.
+We can observe that in classification, the whole problem",CONTRADICTION,1
+What happens to variance when bias is increased?,Increasing the bias will decrease the variance.,"complex and magnifies even small differences in the training
+data.
+As is quite understandable:
+Increasing the bias will decrease the variance, and
+Increasing the variance will decrease the bias
+On one hand, parametric algorithms are generally seen to
+demonstrate high bias but low variance. On the other hand,
+non-parametric algorithms demonstrate low bias and high
+variance.
+As can be observed in Figure 3.6 , the best solution is to
+have a model with low bias as well as low variance. However, || Let us say we have a regression model which is highly
+accurate and highly predictive; therefore, the overall error of
+our model will be low, implying a low bias (high accuracy)
+and low variance (high prediction). This is highly preferable.
+Similarly, we can say that if the variance increases (low
+prediction), the spread of our data points increases, which
+results in less accurate prediction. As the bias increases (low
+accuracy), the error between our predicted value and the || is decreased, the model becomes simpler to fit and bias
+increases. On the other hand, when the value of ‘k’ is
+increased, the variance increases.
+3.5 EVALUATING PERFORMANCE OF A MODEL
+3.5.1 Supervised learning - classification
+In supervised learning, one major task is classification. The
+responsibility of the classification model is to assign class
+label to the target feature based on the value of the predictor
+features. For example, in the problem of predicting the || By limiting (shrinking) the estimated coefficients, we can try
+to reduce the variance at the cost of a negligible increase in
+bias. This can in turn lead to substantial improvements in the
+accuracy of the model.
+ 
+Few variables used in the multiple regression model are in
+fact not associated with the overall response and are called as
+irrelevant variables; this may lead to unnecessary complexity
+in the regression model.
+This approach involves fitting a model involving all || Accuracy refers to how close the estimation is near the actual
+value, whereas prediction refers to continuous estimation of
+the value.
+ 
+High bias = low accuracy (not close to real value)
+High variance = low prediction (values are scattered)
+Low bias = high accuracy (close to real value)
+Low variance = high prediction (values are close to each other)",CONTRADICTION,1
+What library is used for splitting datasets into training and testing sets?,The library used for splitting datasets into training and testing sets is 'caret'.,"way to do it. Scikit-learn provides a function to split input data
+set into training and test data sets.
+>>> import pandas as pd
+>>> data = pd.read_csv(“btissue.csv”)
+>>> from sklearn.model_selection import
+train_test_split
+>>> data.shape
+(106, 10)
+>>> data_train, data_test =
+train_test_split(data, test_size = 0.3,
+random_state = 123) # The parameter
+test_size sets the ratio of test data to
+the input data to 0.3 or 30% and
+random_state sets the seed for random
+number generator || randomForest package can also be used. The full code for the
+implementation is given below.
+> library(caret)
+> library(randomForest) # Optional
+> inputdata <- read.csv(“apndcts.csv”)
+> split = 0.7
+> set.seed(123)
+> trainIndex <- createDataPartition (y =
+inputdata$class, p = split, list = FALSE)
+> train_ds <- inputdata [trainIndex,]
+> test_ds <- inputdata [-trainIndex,]
+> train_ds$class <-
+as.factor(train_ds$class) #Pre-processing
+step
+> test_ds$class <-
+as.factor(test_ds$class) #Pre-processing || When we do data holdout, i.e. splitting of the input data
+into training and test data sets, the records selected for
+each set are picked randomly. So, it is obvious that
+executing the same code may result in different training
+data set. So the model trained will also be somewhat
+different. In Python Scikit function train_test_split, the
+parameter random_state sets the starting point of the
+random number generator used internally to pick the
+records. This ensures that random numbers of a specific || > inputdata <- read.csv(“btissue.csv”)
+> split = 0.7 #Ratio in which the input
+data is to be split to training and test
+data. A split value = 0.7 indicates 70% of
+the data will be training data, i.e. 30%
+of the input data is retained as test data
+> set.seed(123) # This step is optional,
+needed for result reproducibility
+> trainIndex <- createDataPartition (y =
+inputdata$class, p = split, list = FALSE)
+# Does a stratified random split
+of data into training and test sets || > train_ds <- inputdata [trainIndex,]
+> test_ds <- inputdata [-trainIndex,]
+A.4.2 K-Fold Cross-Validation
+Let us do a 10-fold cross-validation. For creating the cross-
+validation, functions from the caret package can be used as
+follows:
+Next, we perform the data holdout.
+train_ds <- inputdata [-
+ten_folds$Fold01,]
+test_ds <- inputdata [ten_folds$Fold01,]
+Note:
+When we perform data holdout, i.e. splitting of the input
+data into training and test data sets, the records selected for",ENTAILMENT,1
+What condition is mentioned regarding the rights of subsequent purchasers?,"No part of this publication may be reproduced, stored in or introduced into a retrieval system, or transmitted in any form or by any means (electronic, mechanical, photocopying, recording or otherwise), without the prior written permission of both the copyright owner and the publisher of this book.","on the subsequent purchaser and without limiting the rights under copyright
+reserved above, no part of this publication may be reproduced, stored in or
+introduced into a retrieval system, or transmitted in any form or by any means
+(electronic, mechanical, photocopying, recording or otherwise), without the prior
+written permission of both the copyright owner and the publisher of this book.
+ISBN 978-93-530-6669-7 
+eISBN: 978-93-895-8813-2
+First Impression || Senior Editor—Acquisitions: Neha Goomer 
+Senior Editor—Production: C. Purushothaman
+Copyright © 2019 Pearson India Education Services Pvt. Ltd
+This book is sold subject to the condition that it shall not, by way of trade or
+otherwise, be lent, resold, hired out, or otherwise circulated without the publisher’s
+prior written consent in any form of binding or cover other than that in which it is
+published and without a similar condition including this condition being imposed || onboarding and claims management. During customer
+onboarding, based on the past information the risk profile of a
+new customer needs to be predicted. Based on the quantum of
+risk predicted, the quote is generated for the prospective
+customer. When a customer claim comes for settlement, past
+information related to historic claims along with the adjustor
+notes are considered to predict whether there is any possibility
+of the claim to be fraudulent. Other than the past information || a seller) or for buying a property (for a buyer). Her long
+experience in real estate business helped her develop an
+intuition on what the correct price quote of a property could be
+– given the value of certain standard parameters such as area
+(sq. m.) of the property, location, floor, number of years since
+purchase, amenities available, etc. However, with the huge
+surge in the business, she is facing a big challenge. She is not
+able to manage personal interactions as well as setting the || example, every large grocery store accumulates a large volume
+of data about the buying pattern of the customers. On the basis
+of the items purchased together, the retailers can push some
+cross-selling either by placing the items bought together in
+adjacent areas or creating some combo offer with those
+different product types. The below association rule signifies
+that people who have bought bread and milk have often bought
+egg also; so, for the retailer, it makes sense that these items are",ENTAILMENT,1
+What assumption is made about the data instances in SVM for the sake of simplicity?,The assumption made about the data instances in SVM for the sake of simplicity is that they are linearly separable.,"In SVM, a model is built to discriminate the data instances
+belonging to different classes. Let us assume for the sake of
+simplicity that the data instances are linearly separable. In this
+case, when mapped in a two-dimensional space, the data
+instances belonging to different classes fall in different sides of
+a straight line drawn in the two-dimensional space as depicted
+in Figure 7.15a. If the same concept is extended to a multi-
+dimensional feature space, the straight line dividing data || FIG. 7.20 Support vectors
+Support vectors, as can be observed in Figure 7.20, are
+data instances from the two classes which are closest to the
+MMH. Quite understandably, there should be at least one
+support vector from each class. The identification of support
+vectors requires intense mathematical formulation, which is
+out of scope of this book. However, it is fairly intuitive to
+understand that modelling a problem using SVM is nothing
+but identifying the support vectors and MMH corresponding to || gaining wide adoption and popularity amongst the machine
+learning practitioners to solve a wide range of classification
+problems.
+7.5.4 Support vector machines
+SVM is a model, which can do linear classification as well as
+regression. SVM is based on the concept of a surface, called a
+hyperplane, which draws a boundary between data instances
+plotted in the multi-dimensional feature space. The output
+prediction of an SVM is one of two conceivable classes which || instances) are then mapped into that same space and predicted
+to belong to a class on the basis of which side of the gap the
+new instance will fall on. In summary, in the overall training
+process, the SVM algorithm analyses input data and identifies
+a surface in the multi-dimensional feature space called the
+hyperplane. There may be many possible hyperplanes, and one
+of the challenges with the SVM model is to find the optimal
+hyperplane. || instances belonging to different classes transforms to a
+hyperplane as depicted in Figure 7.15b.
+Thus, an SVM model is a representation of the input
+instances as points in the feature space, which are mapped so
+that an apparent gap between them divides the instances of the
+separate classes. In other words, the goal of the SVM analysis
+is to find a plane, or rather a hyperplane, which separates the
+instances on the basis of their classes. New examples (i.e. new",ENTAILMENT,1
+What are the categories of supervised learning and can you provide an example application for each?,This information is not present in the document.,"FIG. 1.4 Supervised learning
+Some examples of supervised learning are
+Predicting the results of a game
+Predicting whether a tumour is malignant or benign
+Predicting the price of domains like real estate, stocks, etc.
+Classifying texts such as classifying a set of emails as spam or non-spam
+Now, let’s consider two of the above examples, say
+‘predicting whether a tumour is malignant or benign’ and
+‘predicting price of domains such as real estate’. Are these two || 5. What do you mean by a well-posed learning problem? Explain
+important features that are required to well-define a learning problem.
+6. Can all problems be solved using machine learning? Explain your
+response in detail.
+7. What are different tools and technologies available for solving problems
+in machine learning? Give details about any two of them.
+8. What are the different types of supervised learning? Explain them with
+a sample application in each area. || 1. TRUE
+2. FALSE
+4. Supervised machine learning is as good as the data used to train it.
+1. TRUE
+2. FALSE
+5. Which is a type of machine learning where a target feature, which is of
+categorical type, is predicted for the test data on the basis of the
+information imparted by the training data?
+1. Unsupervised Learning
+2. Supervised Regression
+3. Supervised Classification
+4. Categorical Attribute
+6. Classification is a type of supervised learning where a target feature, || a sample application in each area.
+9. What are the different types of unsupervised learning? Explain them
+difference with a sample application in each area.
+10. Explain, in details, the process of machine learning.
+1. Write short notes on any two:
+1. MATLAB
+2. Application of machine learning in Healthcare
+3. Market basket analysis
+4. Simple linear regression
+2. Write the difference between (any two):
+1. Abstraction and generalization
+2. Supervised and unsupervised learning || Chapter 11
+Other Types of Learning
+OBJECTIVE OF THE CHAPTER :
+In the previous chapters, you have got good understanding
+of supervised learning algorithm and unsupervised
+learning algorithm. In this chapter, we will discuss learning
+types which were not covered in the earlier chapters which
+includes representation learning, active learning, instance-
+based Learning, association rule, and ensemble learning.
+By the end of this chapter, you will gain sufficient",CONTRADICTION,1
+What type of classification is illustrated by mapping points in the input space?,"The classification illustrated by mapping points in the input space is for data sets with linearly separable classes, where perceptrons can be employed to solve classification problems using decision lines, decision planes, or decision hyperplanes.","The same classification is obtained by mapping the points in
+the input space, as shown in Figure 10.11.
+FIG. 10.11 Classification by decision boundary
+Thus, we can see that for a data set with linearly separable
+classes, perceptrons can always be employed to solve
+classification problems using decision lines (for two-
+dimensional space), decision planes (for three-dimensional
+space), or decision hyperplanes (for n-dimensional space).
+Appropriate values of the synaptic weights w , w , w , …, || instances belonging to different classes transforms to a
+hyperplane as depicted in Figure 7.15b.
+Thus, an SVM model is a representation of the input
+instances as points in the feature space, which are mapped so
+that an apparent gap between them divides the instances of the
+separate classes. In other words, the goal of the SVM analysis
+is to find a plane, or rather a hyperplane, which separates the
+instances on the basis of their classes. New examples (i.e. new || In this section, we will discuss the use of the MAP hypothesis
+to answer the question what is the most probable classification
+of the new instance given the training data. To illustrate the
+concept, let us assume three hypotheses h , h , and h in the
+hypothesis space H. Let the posterior probability of these
+hypotheses be 0.4, 0.3, and 0.3, respectively. There is a new
+instance x, which is classified as true by h , but false by h and
+h .
+Then the most probable classification of the new instance || by the percentage of games won by the player. The same
+mapping can be applied for any other machine learning
+problem, for example, image classification problem. In context
+of image classification, E represents the past data with images
+having labels or assigned classes (for example whether the
+image is of a class cat or a class dog or a class elephant etc.), T
+is the task of assigning class to new, unlabelled images and P
+is the performance measure indicated by the percentage of || instances) are then mapped into that same space and predicted
+to belong to a class on the basis of which side of the gap the
+new instance will fall on. In summary, in the overall training
+process, the SVM algorithm analyses input data and identifies
+a surface in the multi-dimensional feature space called the
+hyperplane. There may be many possible hyperplanes, and one
+of the challenges with the SVM model is to find the optimal
+hyperplane.",ENTAILMENT,1
+What process does the algorithm follow to handle a new request?,"Whenever a new service request comes to Newtel service center, a machine learning algorithm identifies the bucket to which the new request should be tagged, pulls out the corresponding standard resolution, and sends it to the customer.","the DBSCAN algorithm. Also, whenever any new service
+request arrives, the cosine similarity algorithm finds out the
+relevant bucket for it so that some predefined, standard
+resolution can be sent automatically to the customer. There can
+be more such ways to solve this same business problem, as
+well as many scenarios which can be addressed through this
+same approach. So, look out for real-life business problems
+and think about automating the resolutions thorough intelligent || issue resolved. So, GT experts inferred, that buckets of service
+requests can be created through machine learning algorithm
+based on the past service requests. For each bucket, a set of
+corresponding standard resolutions can be associated.
+Whenever a new service request comes to Newtel service
+center, another machine learning algorithm should identify the
+bucket to which the new request should be tagged to, pull out
+the corresponding standard resolution, and send it to the || and a user-selected categorical variable. The specific text
+analytics technique chosen was Word2Vector and the
+clustering technique was DBSCAN. For text classification to
+classify the new service request to one of the buckets created,
+Cosine Similarity algorithm was used. Let’s review the
+technical solution in some more details. || Appendix C
+A Case Study on Machine Learning
+Application: Grouping Similar Service
+Requests and Classifying a New One
+In the previous two appendices, we have discussed how R and
+Python can be used to create the machine learning algorithms.
+We also talked about different sets of libraries available for
+easy deployment of machine learning. With that perspective,
+let’s now see how machine learning is used in real life to solve
+a business problem, which otherwise would have taken || 11.6.3 Gradient boosting machines (GBM)
+11.7 Regularization Algorithm
+11.8 Summary
+Appendix A: Programming Machine Learning in R
+Appendix B: Programming Machine Learning in Python
+Appendix C: A Case Study on Machine Learning Application: Grouping
+Similar Service Requests and Classifying a New One
+Model Question Paper-1
+Model Question Paper-2
+Model Question Paper-3
+Index",NEUTRAL,0
+What is the process for selecting variables in the random forest algorithm?,The process for selecting variables in the random forest algorithm involves the following steps:,"FIG. 7.14 Random forest model
+7.5.3.1 How does random forest work?
+The random forest algorithm works as follows:
+1. If there are N variables or features in the input data set, select a subset
+of ‘m’ (m < N) features at random out of the N features. Also, the
+observations or data instances should be picked randomly.
+2. Use the best split principle on these ‘m’ features to calculate the number
+of nodes ‘d’.
+3. Keep splitting the nodes to child nodes till the tree is grown to the || such that contribution from each feature comes in a number of
+models. After the random forest is generated by combining the
+trees, majority vote is applied to combine the output of the
+different trees. A simplified random forest model is depicted in
+Figure 7.14. The result from the ensemble model is usually
+better than that from the individual decision tree models. || very tricky topic, involving more of an art than science.
+The way to master this art is experience in working with
+more number of data sets with a lot of diversity.
+7.5.3 Random forest model
+Random forest is an ensemble classifier, i.e. a combining
+classifier that uses and combines many decision tree
+classifiers. Ensembling is usually done using the concept of
+bagging with different feature sets. The reason for using large
+number of trees in random forest is to train the trees enough || It gives estimates (or assessments) about which features are the most
+important ones in the overall classification.
+It generates an internal unbiased estimate (gauge) of the generalization error
+as the forest generation progresses.
+Generated forests can be saved for future use on other data.
+Lastly, the random forest algorithm can be used to solve both classification
+and regression problems.
+7.5.3.4 Weaknesses of random forest || variant of boosting algorithm. It is based on the idea of
+generating weak learners and slowly learning
+Random forest is another ensemble-based technique. It is
+an ensemble of decision trees – hence the name random forest
+to indicate a forest of decision trees. It has been discussed in
+more details in chapter 7.
+ 
+In this chapter, you have been introduced to the crux of
+machine learning, i.e. modelling. Thorough understanding of
+the technical aspects elaborated in this chapter is extremely",ENTAILMENT,0
+What is the process for selecting variables in the random forest algorithm?,"If there are N variables or features in the input data set, select a subset of ‘m’ (m < N) features at random out of the N features.","FIG. 7.14 Random forest model
+7.5.3.1 How does random forest work?
+The random forest algorithm works as follows:
+1. If there are N variables or features in the input data set, select a subset
+of ‘m’ (m < N) features at random out of the N features. Also, the
+observations or data instances should be picked randomly.
+2. Use the best split principle on these ‘m’ features to calculate the number
+of nodes ‘d’.
+3. Keep splitting the nodes to child nodes till the tree is grown to the || such that contribution from each feature comes in a number of
+models. After the random forest is generated by combining the
+trees, majority vote is applied to combine the output of the
+different trees. A simplified random forest model is depicted in
+Figure 7.14. The result from the ensemble model is usually
+better than that from the individual decision tree models. || very tricky topic, involving more of an art than science.
+The way to master this art is experience in working with
+more number of data sets with a lot of diversity.
+7.5.3 Random forest model
+Random forest is an ensemble classifier, i.e. a combining
+classifier that uses and combines many decision tree
+classifiers. Ensembling is usually done using the concept of
+bagging with different feature sets. The reason for using large
+number of trees in random forest is to train the trees enough || It gives estimates (or assessments) about which features are the most
+important ones in the overall classification.
+It generates an internal unbiased estimate (gauge) of the generalization error
+as the forest generation progresses.
+Generated forests can be saved for future use on other data.
+Lastly, the random forest algorithm can be used to solve both classification
+and regression problems.
+7.5.3.4 Weaknesses of random forest || variant of boosting algorithm. It is based on the idea of
+generating weak learners and slowly learning
+Random forest is another ensemble-based technique. It is
+an ensemble of decision trees – hence the name random forest
+to indicate a forest of decision trees. It has been discussed in
+more details in chapter 7.
+ 
+In this chapter, you have been introduced to the crux of
+machine learning, i.e. modelling. Thorough understanding of
+the technical aspects elaborated in this chapter is extremely",NEUTRAL,1
+What is the process for selecting variables in the random forest algorithm?,"Also, the observations or data instances should be picked randomly.","FIG. 7.14 Random forest model
+7.5.3.1 How does random forest work?
+The random forest algorithm works as follows:
+1. If there are N variables or features in the input data set, select a subset
+of ‘m’ (m < N) features at random out of the N features. Also, the
+observations or data instances should be picked randomly.
+2. Use the best split principle on these ‘m’ features to calculate the number
+of nodes ‘d’.
+3. Keep splitting the nodes to child nodes till the tree is grown to the || such that contribution from each feature comes in a number of
+models. After the random forest is generated by combining the
+trees, majority vote is applied to combine the output of the
+different trees. A simplified random forest model is depicted in
+Figure 7.14. The result from the ensemble model is usually
+better than that from the individual decision tree models. || very tricky topic, involving more of an art than science.
+The way to master this art is experience in working with
+more number of data sets with a lot of diversity.
+7.5.3 Random forest model
+Random forest is an ensemble classifier, i.e. a combining
+classifier that uses and combines many decision tree
+classifiers. Ensembling is usually done using the concept of
+bagging with different feature sets. The reason for using large
+number of trees in random forest is to train the trees enough || It gives estimates (or assessments) about which features are the most
+important ones in the overall classification.
+It generates an internal unbiased estimate (gauge) of the generalization error
+as the forest generation progresses.
+Generated forests can be saved for future use on other data.
+Lastly, the random forest algorithm can be used to solve both classification
+and regression problems.
+7.5.3.4 Weaknesses of random forest || variant of boosting algorithm. It is based on the idea of
+generating weak learners and slowly learning
+Random forest is another ensemble-based technique. It is
+an ensemble of decision trees – hence the name random forest
+to indicate a forest of decision trees. It has been discussed in
+more details in chapter 7.
+ 
+In this chapter, you have been introduced to the crux of
+machine learning, i.e. modelling. Thorough understanding of
+the technical aspects elaborated in this chapter is extremely",ENTAILMENT,1
+What has allowed the author to spend hours writing the book?,The constant support and encouragement from the author's family have allowed them to spend hours writing the book.,"daughters are my happiness. Without my family, I wouldn’t
+have got the luxury of time to spend on hours in writing the
+book. Any amount of thanks will fell short to express my
+gratitude and pleasure of being part of the family.
+I would also thank the duo who have been my academic
+collaborator, mentor and brother - Dr. Saptarsi Goswami and
+Mr. Mrityunjoy Panday - without them I would be so
+incomplete. My deep respects for my research guides and || unfailingly supportive and encouraging during the long
+months that I had spent glued to my laptop while writing this
+book. Last and not the least, I beg forgiveness of all those who
+have been with me over the course of the years and whose
+names I have failed to mention here.
+–S. Chandramouli
+First of all, I would like to thank the Almighty for everything.
+It is the constant support and encouragement from my family
+which made it possible for me to put my heart and soul in my || Preface
+Repeated requests from Computer Science and IT engineering
+students who are the readers of our previous books encouraged
+us to write this book on machine learning. The concept of
+machine learning and the huge potential of its application is
+still niche knowledge and not so well-spread among the
+student community. So, we thought of writing this book
+specifically for techies, college students, and junior managers
+so that they understood the machine learning concepts easily. || a seller) or for buying a property (for a buyer). Her long
+experience in real estate business helped her develop an
+intuition on what the correct price quote of a property could be
+– given the value of certain standard parameters such as area
+(sq. m.) of the property, location, floor, number of years since
+purchase, amenities available, etc. However, with the huge
+surge in the business, she is facing a big challenge. She is not
+able to manage personal interactions as well as setting the || Solutions for their inspiration and help in creating this book.
+They have immensely contributed to improve our skills.
+–Saikat and Chandramouli
+This book wouldn’t have been possible without the constant
+inspiration and support of my lovely wife Adity. My parents
+have always been enthusiastic about this project and provided
+me continuous guidance at every necessary step. The
+unconditional love and affection my sons – Deepro and
+Devarko ushered on me constantly provided me the motivation",NEUTRAL,1
+What process is used to convert a corpus into a numerical representation?,The process used to convert a corpus into a numerical representation is known as vectorization.,"FIG. 4.5 Feature construction (numeric to categorical)
+Text data, or corpus which is the more popular keyword, is
+converted to a numerical representation following a process is
+known as vectorization. In this process, word occurrences in
+all documents belonging to the corpus are consolidated in the
+form of bag-of-words. There are three major steps that are
+followed:
+1. tokenize
+2. count
+3. normalize
+In order to tokenize a corpus, the blank spaces and || 1. Selection
+2. Engineering
+3. Transformation
+4. Re-engineering
+4. Conversion of a text corpus to a numerical representation is done using
+___ process.
+1. Tokenization
+2. Normalization
+3. Vectorization || 3. Exploration
+4. None of the above
+6. Which of the following is the measure of cluster quality?
+1. Purity
+2. Distance
+3. Accuracy
+4. All of the above
+7. Out of 200 emails, a classification model correctly predicted 150
+spam emails and 30 ham emails. What is the accuracy of the
+model?
+1. 10%
+2. 90%
+3. 80%
+4. 60%
+8. Conversion of a text corpus to a numerical representation is done
+using ___ process.
+1. Tokenization
+2. Normalization
+3. Vectorization
+4. None of the above || calculation is Cosine Similarity. Let’s take the example of a
+typical text classification problem. The text corpus needs to be
+first transformed into features with a word token being a
+feature and the number of times the word occurs in a
+document comes as a value in each row. There are thousands
+of features in such a text data set. However, the data set is
+sparse in nature as only a few words do appear in a document,
+and hence in a row of the data set. So each row has very few || in the data sets need to be transformed into numerical features.",ENTAILMENT,1
+What is the first step in the process described for analyzing the SR?,The first step in the process described for analyzing the SR is to create the vector from the description text of the SR using the word2vec function.,"Algorithm:
+1. Create the vector from the description text of the SR using word2vec
+function
+2. Calculate the similarity score for the vector using the cosine_similarity
+function
+3. Find the cluster the service request is assigned to, based on the max
+similarity score, averaged across all service requests in the cluster
+4. If no cluster is found matching this SR vector, then this SR is unlike any
+in the training repository and is not assigned to any cluster
+Code snippet || Do the necessary remediation, e.g. impute missing data values, etc., if
+needed.
+Apply pre-processing steps, as necessary.
+Once the data is prepared for modelling, then the learning tasks start off. As
+a part of it, do the following activities:
+The input data is first divided into parts – the training data and the test
+data (called holdout). This step is applicable for supervised learning
+only.
+Consider different models or learning algorithms for selection. || especially the assumptions.
+Summary
+Step 1: What is the problem? Describe the problem informally and
+formally and list assumptions and similar problems.
+Step 2: Why does the problem need to be solved? List the motivation for
+solving the problem, the benefits that the solution will provide and how the || images correctly classified.
+The first step in any project is defining your problem. Even
+if the most powerful algorithm is used, the results will be
+meaningless if the wrong problem is solved.
+1.4.1 How do machines learn? || FIG. 4.11 Cosine similarity
+4.3.4 Overall feature selection process
+Feature selection is the process of selecting a subset of features
+in a data set. As depicted in Figure 4.12, a typical feature
+selection process consists of four steps:
+1. generation of possible subsets
+2. subset evaluation
+3. stop searching based on some stopping criterion
+4. validation of the result
+FIG. 4.12 Feature selection process
+Subset generation, which is the first step of any feature",ENTAILMENT,1
+What independent variables are included in the multiple regression equation for price?,"The independent variables included in the multiple regression equation for price are Area, location, floor, Ageing, and Amenities.","available as the independent variables, we can form a multiple
+regression equation as shown below:
+ 
+Price
+ = f (Area
+ location, floor, Ageing, Amenities)
+ 
+The simple linear regression model and the multiple
+regression model assume that the dependent variable is
+continuous.
+The following expression describes the equation involving
+the relationship with two predictor variables, namely X and
+X .
+ 
+Ŷ = a + b X + b X
+ 
+The model describes a plane in the three-dimensional space || (Miles run) as the independent variables, we can form a multiple regression
+equation as given below:
+ 
+Price of a used car ($) = function (Year, Brand, Miles run)
+ 
+Multicollinearity is the situation in which the degree of correlation is not
+only between the dependent variable and the independent variable, but there
+also exists a strong correlation within (among) the independent variables
+itself.
+Heteroskedasticity refers to the changing variance of the error term. If the || FIG. 8.14 Minimum point of curve
+8.3.2 Multiple Linear Regression
+In a multiple regression model, two or more independent
+variables, i.e. predictors are involved in the model. If we think
+in the context of Karen’s problem, in the last section, we came
+up with a simple linear regression by considering Price of a
+Property as the dependent variable and the Area of the
+Property (in sq. m.) as the predictor variable. However,
+location, floor, number of years since purchase, amenities || also referred as the rate of change in a graph.
+Maximum and minimum points on a graph are found at points where the
+slope of the curve is zero. It becomes zero either from positive or from
+negative value.
+If two or more independent variables are involved, it is called multiple
+regression. Thus, if we take ‘Price of a used car’ as the dependent variable
+and year of manufacturing (Year), brand of the car (Brand), and mileage run || dependent variable (Y) and the independent variables (X).
+If the regression involves only one independent variable, it is called simple
+regression. Thus, if we take ‘Price of a used car’ as the dependent variable
+and the ‘Year of manufacturing of the car’ as the independent variable, we
+can build a simple regression.
+Slope represents how much the line in a graph changes in the vertical
+direction (Y-axis) over a change in the horizontal direction (X-axis). Slope is",ENTAILMENT,1
+What types of learning algorithms are discussed in the previous chapters?,The types of learning algorithms discussed in the previous chapters are supervised learning algorithms and unsupervised learning algorithms.,"Chapter 11
+Other Types of Learning
+OBJECTIVE OF THE CHAPTER :
+In the previous chapters, you have got good understanding
+of supervised learning algorithm and unsupervised
+learning algorithm. In this chapter, we will discuss learning
+types which were not covered in the earlier chapters which
+includes representation learning, active learning, instance-
+based Learning, association rule, and ensemble learning.
+By the end of this chapter, you will gain sufficient || observed. The same concept is applied in machine learning
+using Bayes’ theorem and the related algorithms discussed
+in this chapter. The concepts of probabilities discussed in
+the previous chapters are used extensively in this chapter.
+6.1 INTRODUCTION
+In the last chapter, we discussed the rules of probability and
+possible uses of probability, distribution functions, and
+hypothesis testing principles in the machine learning domain.
+In this chapter, we will discuss the details of the Bayesian || principles and few basic principles such as central limit
+theorem, hypothesis testing, and Monte Carlo
+approximations. As these rules, theorems, and principles
+form the basis of learning principles, we will be discussing
+those in this chapter with examples and illustrations.
+5.1 INTRODUCTION
+As we discussed in previous chapters, machine learning
+provides us a set of methods that can automatically detect
+patterns in data, and then can be used to uncover patterns to || quick review of the topics. Throughout this book, you will see
+many exercises and discussion questions. Please don’t skip
+these – they are important in order to understand the machine
+learning concepts fully.
+This book starts with an introduction to Machine Learning
+which lays the theoretical foundation for the remaining
+chapters. Modelling, Feature engineering, and basic
+probability are discussed as chapters before entering into the
+world of machine learning which helps to grip the machine || 4. Reinforcement learning algorithm
+11. This type of learning to be used when there is no idea about the class or
+label of a particular data
+1. Supervised learning algorithm
+2. Unsupervised learning algorithm
+3. Semi-supervised learning algorithm
+4. Reinforcement learning algorithm
+12. The model learns and updates itself through reward/punishment in case
+of
+1. Supervised learning algorithm
+2. Unsupervised learning algorithm
+3. Semi-supervised learning algorithm",ENTAILMENT,1
